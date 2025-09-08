@@ -1,4 +1,4 @@
-const User = require("../models")
+const { User, Role } = require("../models")
 
 const createNewUser = (body) => {
     return User.create({ ...body });
@@ -9,13 +9,13 @@ const findManyUsers = (searchParam) => {
 }
 
 const findUserById = async (id) => {
-    const user = await User.findByPk(id);
+    const user = await User.findByPk(id, { include: [Role] });
     if (!user) throw new Error("User with specified id does not exist");
     return user;
 }
 
 const findOneUser = (searchParam) => {
-    return User.findOne({ where: { searchParam }});
+    return User.findOne({ where: { ...searchParam }});
 }
 
 const findUserByIdAndUpdate = async(id, body) => {

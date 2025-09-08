@@ -1,15 +1,21 @@
 const { Router } = require("express");
-// const bookRouter = require("./book.router");
+const bookRouter = require("./book.router");
 const userRouter = require("./user.router");
-// const swaggerUi = require("swagger-ui-express");
-// const { swaggerSpecification } = require("../config/swagger.config.js");
+const roleRouter = require("./role.router");
+const adminRouter = require("./admin.router.js");
+const { getInfoHandler } = require("../controllers");
+const swaggerUi = require("swagger-ui-express");
+const { swaggerSpecification } = require("../config/swagger.config.js");
 
 const router = Router();
 
-// router.use("/books", bookRouter);
+router.use("/books", bookRouter);
+// router.route("/info").get(getInfoHandler);
 router.use("/users", userRouter);
+router.use("/roles", roleRouter);
+router.use("/admin", adminRouter);
 
-// router.use("/docs", swaggerUi.serve);
-// router.use("/docs", swaggerUi.setup(swaggerSpecification));
+router.use("/docs", swaggerUi.serve);
+router.use("/docs", swaggerUi.setup(swaggerSpecification));
 
-module.exports = { router }
+module.exports = router;

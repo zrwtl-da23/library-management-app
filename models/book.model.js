@@ -3,8 +3,49 @@ const { DataTypes } = require("sequelize");
 /**
  * @openapi
  * components:
- *   schema:
+ *   schemas:
+ *     CreateBookDto:
+ *       type: object
+ *       properties:
+ *         title:
+ *           type: string
+ *           default: An Amazing book
+ *         author:
+ *           type: string
+ *           default: Adam
+ *       required:
+ *          - title
+ *          - author
  * 
+ *     UpdateBookDto:
+ *       type: object
+ *       properties:
+ *         title:
+ *           type: string
+ *           default: An Amazing book
+ *         author:
+ *           type: string
+ *           default: Adam
+ *       required:
+ * 
+ *     BookDto:
+ *       type: object
+ *       properties:
+ *         id:
+ *           type: string
+ *         title:
+ *           type: string
+ *         author:
+ *           type: string
+ *         createdAt:
+ *           type: string
+ *           format: date
+ *         updatedAt:
+ *           type: string
+ *           format: date
+ *       required:
+ *          - title
+ *          - author
  */
 
 const bookModel = (db) => {
@@ -22,8 +63,12 @@ const bookModel = (db) => {
         author: {
             type: DataTypes.STRING,
             allowNull: false 
+        },
+        isAvailable: {
+            type: DataTypes.BOOLEAN,
+            defaultValue: true
         }
     })
 }
 
-module.exports = { bookModel }
+module.exports = { bookModel };
